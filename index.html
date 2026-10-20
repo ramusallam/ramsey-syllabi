@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Course syllabi, learning goals, grading practices, and class resources for Ramsey Musallam's Sonoma Academy courses." />
 <title>Ramsey's Syllabi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Cpath d='M14 18h13c4 0 5 3 5 6v25c0-4-3-6-7-6H14V18Zm36 0H37c-4 0-5 3-5 6v25c0-4 3-6 7-6h11V18Z' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&family=Roboto+Serif:wght@400;500;600;700;800&display=swap" />
@@ -239,6 +240,33 @@
   /* The inline-block above creates a line-break opportunity, so keep the
      acronym whole no matter how narrow the column gets. */
   .course-name .nowrap { white-space: nowrap; }
+  .course-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .course-heading .course-name { margin-bottom: 0; }
+  .ask-question {
+    min-height: 44px;
+    padding: 9px 15px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-1);
+    color: var(--accent);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .ask-question:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
 
   .syllabus-section {
     padding: 26px 0 4px;
@@ -788,7 +816,7 @@
   /* ============== Print: the open syllabus as a clean handout ============== */
   @media print {
     body { background: #fff; font-size: 12px; }
-    .site-eyebrow, .tabs, .pdf-btn, .qa { display: none !important; }
+    .site-eyebrow, .tabs, .pdf-btn, .ask-question, .qa { display: none !important; }
     header.site { padding-top: 0; }
     .site-title { font-size: 22px; }
     main { padding: 18px 0 0; }
@@ -842,7 +870,10 @@
          THIS is the T4SG syllabus's single home. The T4SG class hub's
          /syllabus page links here instead of carrying its own copy. -->
     <section class="panel" id="panel-t4sg" role="tabpanel" aria-labelledby="tab-t4sg">
-      <h2 class="course-name">Technology for Social Good <span class="nowrap">(T<span class="fig">4</span>SG)</span><span class="course-block">Block C</span></h2>
+      <div class="course-heading">
+        <h2 class="course-name">Technology for Social Good <span class="nowrap">(T<span class="fig">4</span>SG)</span><span class="course-block">Block C</span></h2>
+        <button class="ask-question" type="button" data-ask-question="t4sg">Ask a question</button>
+      </div>
 
       <div class="syllabus-instructor">
         <span class="si-eyebrow">Instructor</span>
@@ -984,7 +1015,7 @@
       <section class="syllabus-section learning-section">
         <div class="learning-head">
           <h3 class="syllabus-section-title">Course Outline</h3>
-          <p class="learning-intro">Each ${courseLabel.toLowerCase()} will name what you will be able to do, the science practice you will strengthen, and the standards it connects to.</p>
+          <p class="learning-intro">Each ${courseLabel.toLowerCase()} names what you will be able to do.</p>
         </div>
         <div class="learning-list">
           ${units.map(unit => {
@@ -1018,8 +1049,7 @@
       </section>
       <section class="syllabus-section">
         <h3 class="syllabus-section-title">How Grading Works</h3>
-        <p>Daily work is where learning happens, and assessments are where it shows. ${dailyWork} all live in the workbook, where mistakes cost nothing and teach you the most. Keep up with it and you walk into every assessment ready.</p>
-        <p>A few things are graded on their own: ${otherWork}. Together they make up the last 10%.</p>
+        <p>Daily work is where learning happens, and assessments are where it shows. ${dailyWork} all live in the workbook, where mistakes cost nothing and teach you the most. Keep up with it and you walk into every assessment ready. ${otherWork} are graded on their own.</p>
       </section>
       <section class="syllabus-section">
         <h3 class="syllabus-section-title">Workbook Check Rubric</h3>
@@ -1085,7 +1115,7 @@
         ${renderScienceGrading({
           overview: 'Each unit has two 10-point workbook checks and one 50-point assessment. Six units across the semester.',
           dailyWork: 'Labs, simulations, projects, and practice',
-          otherWork: 'graded homework problem sets, presentations, and the occasional in-class activity',
+          otherWork: 'Homework problem sets, presentations, and the occasional in-class activity',
           workbookItems: 'notes from lectures and simulations, labs, projects, practice problems, and case studies',
           completeExamples: 'lecture and simulation notes, labs, practice problems',
           effortExamples: 'Notes in your own words, practice problems worked, lab data recorded',
@@ -1114,7 +1144,7 @@
         ${renderScienceGrading({
           overview: 'Each unit has two 10-point workbook checks and one 50-point assessment. Three units across the eight weeks.',
           dailyWork: 'Patient cases, labs, surgical reports, simulations, and practice',
-          otherWork: 'graded homework problem sets, case presentations, and the occasional in-class activity',
+          otherWork: 'Homework problem sets, case presentations, and the occasional in-class activity',
           workbookItems: 'notes from lectures and simulations, patient cases, lab data, surgical reports, practice problems, and your running Addiction File',
           completeExamples: 'lecture and simulation notes, cases, labs, practice problems',
           effortExamples: 'Notes in your own words, practice problems worked, lab and surgery observations recorded',
@@ -1132,7 +1162,10 @@
     const c = COURSE_CONTENT[course] || {};
     const pending = 'pending' in c ? c.pending : DEFAULT_PENDING;
     document.getElementById('panel-' + course).innerHTML = `
-      <h2 class="course-name">${COURSE_NAMES[course]}<span class="course-block">${c.block || 'Block TBD'}</span></h2>
+      <div class="course-heading">
+        <h2 class="course-name">${COURSE_NAMES[course]}<span class="course-block">${c.block || 'Block TBD'}</span></h2>
+        <button class="ask-question" type="button" data-ask-question="${course}">Ask a question</button>
+      </div>
       ${INSTRUCTOR_BAND}
       ${c.hub ? `
       <a class="syllabus-hub-link" href="${c.hub.url}" target="_blank" rel="noopener">
@@ -1670,6 +1703,16 @@
   }
 
   tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.course, true)));
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-ask-question]');
+    if (!button) return;
+    const course = button.dataset.askQuestion;
+    await mountQA(course);
+    const questionBox = panels[course]?.querySelector('[data-qa-text]');
+    if (!questionBox) return;
+    questionBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    questionBox.focus({ preventScroll: true });
+  });
   tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
     const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
     if (!keys.includes(event.key)) return;
