@@ -18,8 +18,8 @@ assert.doesNotMatch(gradingCard[1], /Together they make up the last 10%/, 'perce
 assert.match(html, /Each \$\{courseLabel\.toLowerCase\(\)\} names what you will be able to do\./);
 assert.doesNotMatch(html, /Each \$\{courseLabel\.toLowerCase\(\)\} will name .*standards/);
 
-assert.match(html, /data-ask-question="t4sg"/);
-assert.match(html, /data-ask-question="\$\{course\}"/);
+// Privacy 2026-11-22: the public question wall is removed.
+assert.doesNotMatch(html, /data-ask-question|firebasejs|data-qa/);
 assert.match(html, /\.ask-question, \.qa \{ display: none !important; \}/);
 
 const moduleScript = html.match(/<script type="module">([\s\S]*?)<\/script>/);
