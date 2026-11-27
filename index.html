@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Cpath d='M14 18h13c4 0 5 3 5 6v25c0-4-3-6-7-6H14V18Zm36 0H37c-4 0-5 3-5 6v25c0-4 3-6 7-6h11V18Z' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&family=Roboto+Serif:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" />
 <style>
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -32,9 +32,10 @@
     --ink-hi: #1C1917;
     --ink-mid: #57534E;
     --ink-low: #A0937B;
-    --accent: #6366f1;
-    --accent-hover: #4f46e5;
-    --accent-soft: #EEF2FF;
+    --accent: #4F46E5;
+    --accent-edge: #6366F1;
+    --accent-hover: #3730A3;
+    --accent-soft: #EEF0FF;
     --border: #E8E0D2;
     --border-strong: #D6CDB8;
     --paper-ink: #1C1917;
@@ -45,7 +46,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    font-family: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
     background: var(--bg-0);
     color: var(--ink-hi);
     min-height: 100vh;
@@ -63,35 +64,37 @@
 
   /* ============== Header: title + course tabs ============== */
   header.site {
-    padding: 42px 0 0;
+    padding: 18px 0 0;
+    color: white;
+    background: radial-gradient(circle at 1px 1px,#ffffff20 1px,transparent 1.5px) 0 0 / 21px 21px,
+      linear-gradient(125deg,#3730A3,#4F46E5);
   }
   .site-eyebrow {
-    margin: 0 0 10px;
-    font-family: "Roboto Mono", monospace;
+    margin: 0 0 4px;
+    font-family: "Geist Mono", monospace;
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 2.2px;
+    letter-spacing: .1em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: #E0E7FF;
   }
   .site-title {
     margin: 0;
-    font-family: "Roboto Serif", Georgia, serif;
-    font-size: clamp(30px, 4.4vw, 44px);
-    font-weight: 800;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(26px,5.5vw,39px);
+    font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.08;
-    color: var(--ink-hi);
+    color: inherit;
   }
-  .site-title .accent { color: var(--accent); }
 
   /* Title row: title left, PDF button right - same grammar as the Companion
      hero's Save Course PDF. Stacks on phones. */
   .site-title-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 6px 12px;
     flex-wrap: wrap;
   }
   .pdf-btn {
@@ -99,8 +102,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: 10px;
-    padding: 9px 16px;
+    min-height: 44px;
+    padding: 8px 13px;
     font: inherit;
     font-size: 13px;
     font-weight: 600;
@@ -122,11 +125,10 @@
   .tabs {
     display: flex;
     gap: 8px;
-    margin-top: 26px;
-    padding-bottom: 16px;
+    margin-top: 12px;
+    padding: 3px 3px 12px;
     overflow-x: auto;
     scrollbar-width: none;
-    border-bottom: 1px solid var(--border);
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
@@ -136,23 +138,17 @@
     font-size: 13px;
     font-weight: 600;
     padding: 8px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-1);
-    color: var(--ink-mid);
+    border-radius: 9px;
+    border: 1px solid #ffffff55;
+    background: #ffffff15;
+    color: #fff;
     cursor: pointer;
     min-height: 44px;
     transition: all 0.18s ease;
   }
-  .tab:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .tab[aria-selected="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .tab:hover { background: #ffffff28; }
+  .tab[aria-selected="true"] { background: var(--bg-1); color: var(--accent-hover); }
+  header.site :focus-visible { outline: 2px solid white; outline-offset: 2px; }
 
   main {
     padding: 30px 0 72px;
@@ -222,7 +218,7 @@
 
   .course-name {
     margin: 0 0 16px;
-    font-family: "Roboto Serif", Georgia, serif;
+    font-family: "Fraunces", Georgia, serif;
     font-size: clamp(22px, 2.6vw, 28px);
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -353,7 +349,7 @@
     align-items: baseline;
   }
   .learning-unit-id {
-    font-family: "Roboto Mono", monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -388,7 +384,7 @@
     border: 1px solid var(--border-strong);
     border-radius: 999px;
     background: var(--bg-1);
-    font-family: "Roboto Mono", monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.3px;
@@ -502,7 +498,7 @@
     display: inline-block;
     margin-left: 12px;
     vertical-align: 3px;
-    font-family: "Roboto Mono", monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.4px;
@@ -537,14 +533,14 @@
   }
   .qa-title {
     margin: 0;
-    font-family: "Roboto Serif", Georgia, serif;
+    font-family: "Fraunces", Georgia, serif;
     font-size: clamp(20px, 2.2vw, 25px);
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--ink-hi);
   }
   .qa-count {
-    font-family: "Roboto Mono", monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -644,9 +640,9 @@
     margin-bottom: 6px;
   }
   .qa-name { font-size: 14px; font-weight: 700; color: var(--ink-hi); }
-  .qa-time { font-family: "Roboto Mono", monospace; font-size: 11px; color: var(--ink-low); }
+  .qa-time { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--ink-low); }
   .qa-pending {
-    font-family: "Roboto Mono", monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.1px;
@@ -817,7 +813,8 @@
   @media print {
     body { background: #fff; font-size: 12px; }
     .site-eyebrow, .tabs, .pdf-btn, .ask-question, .qa { display: none !important; }
-    header.site { padding-top: 0; }
+    header.site { padding-top: 0; background: white; color: var(--ink-hi); }
+    .site-eyebrow { color: var(--ink-mid); }
     .site-title { font-size: 22px; }
     main { padding: 18px 0 0; }
     .course-name { font-size: 20px; }
@@ -843,15 +840,15 @@
     .syllabus-section a { border-bottom: none; }
   }
 </style>
-<style id="made-by-style">.made-by{text-align:center;font-family:var(--font-mono,"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;letter-spacing:.08em;line-height:1.5;color:var(--warm-muted,#7C6F5A);margin:40px auto 24px;padding:0 16px}.made-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media print{.made-by{display:none}}</style>
+<style id="made-by-style">.made-by{text-align:center;font-family:var(--font-mono,"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;letter-spacing:.08em;line-height:1.5;color:var(--warm-muted,#7C6F5A);margin:40px auto 24px;padding:0 16px}.made-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media print{.made-by{display:none}}</style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="site">
+<header class="site">
+  <div class="wrap">
     <p class="site-eyebrow">Sonoma Academy · Course Syllabi</p>
     <div class="site-title-row">
-      <h1 class="site-title">Ramsey's <span class="accent">Syllabi</span></h1>
+      <h1 class="site-title">Ramsey's Syllabi</h1>
       <button class="pdf-btn" id="pdf-btn" type="button" aria-label="Save this syllabus as a PDF" onclick="window.print()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
         Save PDF
@@ -863,8 +860,10 @@
       <button class="tab" role="tab" id="tab-biochem" aria-selected="false" aria-controls="panel-biochem" tabindex="-1" data-course="biochem">Medical Biochemistry</button>
       <button class="tab" role="tab" id="tab-neuro" aria-selected="false" aria-controls="panel-neuro" tabindex="-1" data-course="neuro">Neuroscience</button>
     </nav>
-  </header>
+  </div>
+</header>
 
+<div class="wrap">
   <main>
     <!-- ============== T4SG ==============
          THIS is the T4SG syllabus's single home. The T4SG class hub's
