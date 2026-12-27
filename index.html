@@ -834,6 +834,10 @@
       padding: 14px 16px;
     }
     .learning-section { column-span: all; }
+    /* Let the longer outline flow across pages while keeping each outcome intact. */
+    #panel-biochem .learning-section { break-inside: auto; }
+    #panel-biochem .learning-head { break-after: avoid; }
+    #panel-biochem .learning-unit { break-inside: avoid; }
     .learning-list { grid-template-columns: 1fr 1fr; gap: 7px; }
     .learning-unit { padding: 10px 11px; }
     .learning-intro { font-size: 12.5px !important; }
