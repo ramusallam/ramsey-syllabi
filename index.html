@@ -1237,6 +1237,17 @@
     select(nextTab.dataset.course, true);
     nextTab.focus();
   }));
+  // Keep the long course label visible on rotation without scrolling the page.
+  window.addEventListener('resize', () => {
+    if (panels.biochem.hidden) return;
+    const tab = document.getElementById('tab-biochem');
+    const strip = tab.parentElement;
+    const label = tab.getBoundingClientRect();
+    const bounds = strip.getBoundingClientRect();
+    if (label.left < bounds.left || label.right > bounds.right) {
+      strip.scrollLeft += label.left - bounds.left + (label.width - bounds.width) / 2;
+    }
+  });
   window.addEventListener('hashchange', () => select(location.hash.slice(1) || 't4sg', false));
   select(location.hash.slice(1) || 't4sg', false);
 </script>
