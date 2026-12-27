@@ -153,6 +153,7 @@
   main {
     padding: 30px 0 72px;
   }
+  #panel-biochem { --ink-low: var(--ink-mid); }
   .panel[hidden] { display: none; }
 
   /* ============== Syllabus - copied from the T4SG hub so every syllabus
@@ -833,6 +834,10 @@
       padding: 14px 16px;
     }
     .learning-section { column-span: all; }
+    /* Let the longer outline flow across pages while keeping each outcome intact. */
+    #panel-biochem .learning-section { break-inside: auto; }
+    #panel-biochem .learning-head { break-after: avoid; }
+    #panel-biochem .learning-unit { break-inside: avoid; }
     .learning-list { grid-template-columns: 1fr 1fr; gap: 7px; }
     .learning-unit { padding: 10px 11px; }
     .learning-intro { font-size: 12.5px !important; }
@@ -1232,6 +1237,17 @@
     select(nextTab.dataset.course, true);
     nextTab.focus();
   }));
+  // Keep the long course label visible on rotation without scrolling the page.
+  window.addEventListener('resize', () => {
+    if (panels.biochem.hidden) return;
+    const tab = document.getElementById('tab-biochem');
+    const strip = tab.parentElement;
+    const label = tab.getBoundingClientRect();
+    const bounds = strip.getBoundingClientRect();
+    if (label.left < bounds.left || label.right > bounds.right) {
+      strip.scrollLeft += label.left - bounds.left + (label.width - bounds.width) / 2;
+    }
+  });
   window.addEventListener('hashchange', () => select(location.hash.slice(1) || 't4sg', false));
   select(location.hash.slice(1) || 't4sg', false);
 </script>
